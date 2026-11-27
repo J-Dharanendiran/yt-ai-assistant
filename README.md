@@ -1,30 +1,43 @@
-# ReelMind — YouTube Video Intelligence Assistant
+# 🎬 ReelMind — YouTube Video Intelligence Assistant
 
 A local AI application that turns YouTube transcripts into structured summaries and searchable knowledge. Analyze a video, review its key takeaways, ask questions grounded in the transcript, and revisit previous analyses from a local library.
 
-## Features
+## ✨ Features
 
-- Premium Streamlit interface with the supplied YouTube-themed hero image.
-- Extracts available English YouTube captions, with manual transcript fallback.
-- Cleans and splits transcripts while preserving available timestamps.
-- Generates a structured summary, main topics, key takeaways, and suggested questions with Gemma through Ollama.
-- Embeds transcript chunks with Nomic Embed Text through Ollama.
-- Retrieves relevant chunks using FAISS cosine similarity.
-- Answers questions using retrieved transcript context and displays source timestamps.
-- Saves analyzed videos, summaries, transcript chunks, and favorite status in a local SQLite history database.
-- Search, reopen, favorite, and delete saved analyses from **Your library**. Reopening an analysis rebuilds its in-memory FAISS index.
+- 🎨 Premium Streamlit interface with the supplied YouTube-themed hero image.
+- 📝 Extracts available English YouTube captions, with manual transcript fallback.
+- ✂️ Cleans and splits transcripts while preserving available timestamps.
+- 🧠 Generates a structured summary, main topics, key takeaways, and suggested questions with Gemma through Ollama.
+- 🔢 Embeds transcript chunks with Nomic Embed Text through Ollama.
+- 🔍 Retrieves relevant chunks using FAISS cosine similarity.
+- 💬 Answers questions using retrieved transcript context and displays source timestamps.
+- 💾 Saves analyzed videos, summaries, transcript chunks, and favorite status in a local SQLite history database.
+- 📚 Search, reopen, favorite, and delete saved analyses from **Your library**. Reopening an analysis rebuilds its in-memory FAISS index.
+---
+<img width="1535" height="693" alt="proof 1" src="https://github.com/user-attachments/assets/c12d5cf4-a12e-4717-bbfe-a7bc33b01a21" />
 
-## Technology
+---
+<img width="1535" height="696" alt="proof 2" src="https://github.com/user-attachments/assets/6fae53a1-df4d-4f31-9bf0-8e56e600215b" />
 
-- Python 3.12+
-- Streamlit
-- `youtube-transcript-api`
-- Ollama: `gemma4:e4b` and `nomic-embed-text:latest`
-- NumPy and FAISS
-- SQLite (Python standard library)
-- pytest
+---
 
-## Prerequisites
+<img width="1533" height="615" alt="proof 3" src="https://github.com/user-attachments/assets/daa5a084-f04b-40f5-a462-f7e87bf0db17" />
+
+---
+
+
+
+## 🛠️ Technology
+
+- 🐍 Python 3.12+
+- 🎈 Streamlit
+- 📺 `youtube-transcript-api`
+- 🦙 Ollama: `gemma4:e4b` and `nomic-embed-text:latest`
+- 🔢 NumPy and FAISS
+- 🗄️ SQLite (Python standard library)
+- 🧪 pytest
+
+## 📋 Prerequisites
 
 1. Python 3.12 or later.
 2. Ollama installed and running.
@@ -38,7 +51,7 @@ A local AI application that turns YouTube transcripts into structured summaries 
    - `gemma4:e4b`
    - `nomic-embed-text:latest`
 
-## Windows setup
+## 💻 Windows Setup
 
 Open PowerShell in the project folder:
 
@@ -64,12 +77,11 @@ streamlit run app.py
 
 Open the local URL printed by Streamlit, normally `http://localhost:8501`.
 
-
-## Run with Docker (recommended)
+## 🐳 Run with Docker (Recommended)
 
 This project is a single Streamlit application. It does not require a separate API/backend container. Docker runs Streamlit; Ollama continues running on the host machine and provides the local chat and embedding models.
 
-### Prerequisites
+### 📋 Prerequisites
 
 - Docker Desktop installed and running (with the Linux container engine).
 - Ollama installed and running on the host.
@@ -81,7 +93,7 @@ This project is a single Streamlit application. It does not require a separate A
   ollama list
   ```
 
-### Start the application
+### 🚀 Start the Application
 
 From the project root, run:
 
@@ -102,7 +114,7 @@ Stop the application with:
 docker compose down
 ```
 
-### Ollama connectivity
+### 🔌 Ollama Connectivity
 
 The container uses `http://host.docker.internal:11434` to reach Ollama on the Windows host. If the app reports that Ollama is unreachable, ensure Ollama is running and listening on an interface reachable from Docker. On Windows, if needed, quit the Ollama tray application and start Ollama from PowerShell with:
 
@@ -119,11 +131,11 @@ OLLAMA_CHAT_MODEL=gemma4:e4b
 OLLAMA_EMBED_MODEL=nomic-embed-text:latest
 ```
 
-### Persistent data
+### 💾 Persistent Data
 
 The Compose file bind-mounts `./data` to `/app/data`. SQLite analysis history therefore remains in `data/history.db` on the host when the container is recreated or upgraded. FAISS indexes are built in memory and reconstructed from saved transcript chunks when an analysis is reopened; they are not persisted as separate index files.
 
-### Run tests in the Docker image
+### 🧪 Run Tests in the Docker Image
 
 ```powershell
 docker compose run --rm --no-deps reelmind python -m pytest -q
@@ -131,27 +143,27 @@ docker compose run --rm --no-deps reelmind python -m pytest -q
 
 The tests are unit tests and do not require Ollama to be running.
 
-## How to use
+## 📖 How to Use
 
-1. Open **Studio** and paste a YouTube URL, or choose **Paste transcript**.
-2. Select **Analyze video** and wait for transcript processing, summarization, embedding, and indexing.
-3. Review the overview, main topics, key takeaways, and suggested questions.
-4. Open **Ask your video** to ask questions grounded in transcript passages.
-5. Open **Your library** to search previous analyses, reopen one, mark favorites, or delete entries.
+1. 🔗 Open **Studio** and paste a YouTube URL, or choose **Paste transcript**.
+2. ⚙️ Select **Analyze video** and wait for transcript processing, summarization, embedding, and indexing.
+3. 📊 Review the overview, main topics, key takeaways, and suggested questions.
+4. 💬 Open **Ask your video** to ask questions grounded in transcript passages.
+5. 📚 Open **Your library** to search previous analyses, reopen one, mark favorites, or delete entries.
 
 History is stored locally in `data/history.db`. The database is created automatically after the first successful analysis. It is excluded from Git by `.gitignore`.
 
-## Configuration
+## ⚙️ Configuration
 
 The sidebar lets you change the Ollama host and model names. Defaults:
 
-- Ollama host: `http://localhost:11434`
-- Chat model: `gemma4:e4b`
-- Embedding model: `nomic-embed-text:latest`
+- 🌐 Ollama host: `http://localhost:11434`
+- 🧠 Chat model: `gemma4:e4b`
+- 🔢 Embedding model: `nomic-embed-text:latest`
 
 Nomic uses `search_document:` for transcript chunks and `search_query:` for questions. The FAISS index is kept in memory and rebuilt when a saved analysis is reopened.
 
-## Run tests
+## 🧪 Run Tests
 
 ```powershell
 python -m pytest -q
@@ -159,7 +171,7 @@ python -m pytest -q
 
 Unit tests do not require a running Ollama service or live YouTube request. The application does require Ollama and transcript access for URL-based analysis.
 
-## Project structure
+## 📁 Project Structure
 
 ```text
 youtube-ai-assistant/
@@ -191,7 +203,7 @@ youtube-ai-assistant/
     └── test_history_store.py
 ```
 
-## Limitations
+## ⚠️ Limitations
 
 - The app extracts available captions; it does not download or transcribe audio.
 - Automatic transcript retrieval currently requests English captions.
